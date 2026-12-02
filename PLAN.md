@@ -4,6 +4,8 @@ Nhịp mỗi ngày (~1.5–2h): **20' lý thuyết → 60–90' lab → 10' ghi 
 Quy tắc: mỗi lab phải có **số đo** (recall, latency, cost…) — không đo = chưa xong.
 Chủ nhật = ôn + refactor + viết blog ngắn (không lab mới).
 
+**Day 0 — Python basic:** [PYTHON/day00/](PYTHON/day00/README.md)
+
 ## Phase 1 — RAG từ gốc (D1–14) · `RAG/`
 | Day | Chủ đề | Lab |
 |---|---|---|

@@ -15,22 +15,40 @@ DOCS = {
 
 def tokenize(text: str) -> list[str]:
     # TODO: lowercase, keep only [a-z0-9] words
-    raise NotImplementedError
+    text = re.sub(r"[^a-z0-9]", " ", text.lower())
+    return [word for word in text.split() if word]
 
 
 def chunk(text: str, size: int = 12, overlap: int = 4) -> list[str]:
     # TODO: split into word windows of `size`, each starting `size - overlap` after the previous
-    raise NotImplementedError
+    words = tokenize(text)
+    return [" ".join(words[i:i+size]) for i in range(0, len(words), size - overlap) if words[i:i+size]]
 
 
 def build_index(chunks: list[str]) -> tuple[list[dict[str, float]], dict[str, float]]:
     # TODO: return (tfidf vector per chunk, idf map). tf = count/len, idf = log(N/df)
-    raise NotImplementedError
+    N = len(chunks)
+    df = Counter()
+    for chunk in chunks:
+        for word in tokenize(chunk):
+            df[word] += 1
+    idf = {word: math.log(N / df[word]) for word in df}
+
+    vectors = []
+    for chunk in chunks:
+        words = tokenize(chunk)
+        tf = Counter(words)
+        vector = {word: tf[word] / len(words) * idf[word] for word in tf}
+        vectors.append(vector)
+
+    return vectors, idf
 
 
 def search(query: str, chunks, vectors, idf, k: int = 3) -> list[tuple[float, str]]:
     # TODO: vectorize query with same idf, cosine vs each chunk, return top-k (score, chunk)
-    raise NotImplementedError
+    query_vector = {word: tf / len(tokenize(query)) * idf[word] for word, tf in Counter(tokenize(query)).items() if word in idf}
+    similarities = [(sum(query_vector.get(word, 0) * vector.get(word, 0) for word in query_vector), chunk) for chunk, vector in zip(chunks, vectors)]
+    return sorted(similarities, key=lambda x: x[0], reverse=True)[:k]
 
 
 if __name__ == "__main__":
