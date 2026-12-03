@@ -33,19 +33,23 @@ SEMANTIC_QUESTIONS = [
 
 def cosine(a: np.ndarray, b: np.ndarray) -> float:
     # TODO: a·b / (|a| * |b|). Hint: np.dot, np.linalg.norm
-    raise NotImplementedError
+    # np.dot = sum(x*y) như dot() Day 0; norm = độ dài vector = sqrt(sum(x^2))
+    return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
 
 
 def normalize(m: np.ndarray) -> np.ndarray:
     # TODO: chia mỗi HÀNG cho độ dài của nó -> mọi vector dài 1.
     # Hint: np.linalg.norm(m, axis=1, keepdims=True)
-    raise NotImplementedError
+    # axis=1: tính độ dài theo từng HÀNG -> shape (n,); keepdims -> (n, 1) để chia broadcast từng hàng
+    return m / np.linalg.norm(m, axis=1, keepdims=True)
 
 
 def top_k(query_vec: np.ndarray, doc_vecs: np.ndarray, k: int = 3) -> list[tuple[float, int]]:
     # TODO: doc_vecs đã normalize, query_vec đã normalize -> cosine = doc_vecs @ query_vec
     # trả [(score, index)] cao nhất trước. Hint: np.argsort(-scores)[:k]
-    raise NotImplementedError
+    scores = doc_vecs @ query_vec  # (n_doc, d) @ (d,) -> (n_doc,): cosine với MỌI doc trong 1 phép
+    best = np.argsort(-scores)[:k]  # argsort tăng dần -> đổi dấu để lớn trước; trả về INDEX
+    return [(float(scores[i]), int(i)) for i in best]  # float/int: đổi kiểu numpy -> Python thường
 
 
 def hit_at_1(questions, search_fn) -> float:
