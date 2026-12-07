@@ -8,25 +8,32 @@ from pathlib import Path
 
 # 1. Comprehension: bỏ chunk ngắn (< 20 ký tự sau khi strip), strip khoảng trắng
 def clean_chunks(chunks: list[str]) -> list[str]:
-    return chunks  # TODO: 1 dòng list comprehension
+    return [chunk.strip() for chunk in chunks if len(chunk.strip()) >= 20]  # TODO: 1 dòng list comprehension
 
 
 # 2. f-string: build prompt RAG
 def build_prompt(question: str, contexts: list[str]) -> str:
     # TODO: trả về "Context:\n- a\n- b\n\nQuestion: <question>"
-    return ""
+    context_lines = "\n".join(f"- {c}" for c in contexts)
+    return f"Context:\n{context_lines}\n\nQuestion: {question}"
 
 
 # 3. Đọc response LLM (dict lồng nhau) an toàn
 def get_text(response: dict) -> str:
     # TODO: lấy response["content"][0]["text"]; thiếu thì trả "" (không crash)
-    return ""
+    try:
+        return response["content"][0]["text"]
+    except (KeyError, IndexError):
+        return ""
 
 
 # 4. JSON + try/except: LLM hay trả JSON hỏng
 def parse_json(raw: str) -> dict | None:
     # TODO: json.loads, lỗi JSONDecodeError thì trả None
-    return None
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return None
 
 
 # 5. dataclass: kiểu dữ liệu Message
@@ -37,23 +44,27 @@ class Message:
 
 
 def to_api_messages(msgs: list[Message]) -> list[dict]:
-    return []  # TODO: dùng asdict
+    return [asdict(msg) for msg in msgs]  # TODO: dùng asdict
 
 
 # 6. Generator: chia batch để gửi embeddings API
 def batched(items: list, size: int):
     # TODO: yield từng list con độ dài <= size
-    yield from ()
+    for i in range(0, len(items), size):
+        yield items[i:i + size]
 
 
 # 7. File: đọc tất cả .txt trong folder -> {tên file: nội dung}
 def load_docs(folder: Path) -> dict[str, str]:
-    return {}  # TODO: folder.glob("*.txt"), p.read_text(encoding="utf-8")
+    return {p.name: p.read_text(encoding="utf-8") for p in folder.glob("*.txt")}  # TODO: folder.glob("*.txt"), p.read_text(encoding="utf-8")
 
 
 # 8. Env var: lấy API key, thiếu thì raise RuntimeError
 def get_api_key(name: str = "ANTHROPIC_API_KEY") -> str:
-    return ""  # TODO: os.environ.get
+    api_key = os.environ.get(name)
+    if not api_key:
+        raise RuntimeError(f"Environment variable '{name}' is not set")
+    return api_key
 
 
 if __name__ == "__main__":
@@ -79,4 +90,4 @@ if __name__ == "__main__":
     except RuntimeError:
         pass
 
-    print("✅ Day 1 done!")
+    print("Day 1 done!")
