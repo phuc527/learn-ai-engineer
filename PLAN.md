@@ -1,39 +1,28 @@
-# AI Engineer — 01/12/2026 → Tết (06/02/2027) · 68 ngày
+# AI Engineer Roadmap — 07/12/2026 → Tết (06/02/2027)
 
-Nhịp mỗi ngày (~1.5–2h): **20' lý thuyết → 60–90' lab → 10' ghi `NOTES.md`** (học gì, bug gì, số đo gì).
-Quy tắc: mỗi lab phải có **số đo** (recall, latency, cost…) — không đo = chưa xong.
-Chủ nhật = ôn + refactor + viết blog ngắn (không lab mới).
+Theo thứ tự trong video "AI Engineer Roadmap 2027" (Vishwas / Scrimba, tổng hợp từ 100+ job posting):
+LLM fundamentals → Building AI apps → Agents → Context & retrieval → Production.
+~9 tuần, 1–2h/ngày, mỗi ngày 1 `lab.py` chạy được. Cuối mỗi tuần có 1 mini project.
 
-**Day 0 — Python basic:** [PYTHON/day00/](PYTHON/day00/README.md)
+> **AI engineer ≠ ML engineer**: AI engineer *dùng* model có sẵn qua API để build sản phẩm; ML engineer *train* model. Vì vậy không cần học sâu toán/training — tập trung build app.
 
-## Phase 1 — RAG từ gốc (D1–14) · `RAG/`
-| Day | Chủ đề | Lab |
-|---|---|---|
-| 1 | Chunking + lexical search | Tự viết chunker + TF-IDF search, không thư viện |
-| 2 | BM25 | Cài BM25 từ scratch, so với TF-IDF trên 10 câu hỏi |
-| 3 | Embeddings | `sentence-transformers`, cosine bằng numpy |
-| 4 | Golden set + metrics | 30 Q/A, tính Recall@k, MRR |
-| 5 | Vector DB | Chroma/Qdrant local, metadata filter |
-| 6 | Hybrid search | BM25 + vector, Reciprocal Rank Fusion |
-| 7 | CN: ôn | So sánh D1–6 bằng bảng số |
-| 8 | Generation | Gọi Claude API, prompt có context + citation |
-| 9 | Reranking | Cross-encoder rerank top-20 → top-5 |
-| 10 | Chunking nâng cao | Size/overlap sweep, semantic chunking — đo Recall |
-| 11 | Parse PDF/HTML | Bảng, header, ảnh → text sạch |
-| 12 | Eval generation | LLM-as-judge: faithfulness, answer relevance |
-| 13 | Mini project | RAG trên docs công ty/tài liệu thật của bạn |
-| 14 | CN: ôn | Viết post "RAG từ 0" |
+| Tuần | Ngày | Nhánh | Nội dung | Output cuối tuần |
+|---|---|---|---|---|
+| 1 | 07–13/12 | **Nền tảng Python** | comprehension, functions, file/JSON, venv, `requests`, `.env`, async, type hints, Pydantic | CLI gọi API ngoài, parse JSON |
+| 2 | 14–20/12 | **1. LLM fundamentals** | token, context window, temperature, model choice, cost/latency, hallucination, prompt engineering (system prompt, few-shot, CoT) | Script so sánh output/cost giữa các model |
+| 3 | 21–27/12 | **2. Building AI apps** | gọi API (Claude/OpenAI), streaming, chat history, structured output (JSON schema), error/retry, guardrails | Chatbot CLI + extractor text → JSON |
+| 4 | 28/12–03/01 | **2. Building AI apps** | backend FastAPI + UI đơn giản, SDK (Anthropic SDK, Vercel AI SDK), multimodal (ảnh) | Web chat app có streaming |
+| 5 | 04–10/01 | **3. Agents** | tool/function calling, agent loop, MCP, memory, multi-step, agentic coding (Claude Code) | Agent tự gọi 2–3 tool |
+| 6 | 11–17/01 | **4. Context & retrieval** | embeddings, cosine similarity, chunking, vector DB (Chroma/pgvector), context engineering | Semantic search trên notes |
+| 7 | 18–24/01 | **4. Context & retrieval** | RAG đầy đủ, hybrid search (BM25 + vector), rerank, citation, agentic RAG | Q&A trên tài liệu PDF |
+| 8 | 25–31/01 | **5. Production** | evals (golden set, LLM-as-judge), observability/tracing, caching, rate limit, cost control, security (prompt injection), Docker, deploy | App tuần 7 có eval + deploy |
+| 9 | 01–06/02 | **Next steps** | capstone: ghép agent + RAG + production thành 1 sản phẩm, README, demo | Repo portfolio public |
 
-## Phase 2 — Advanced RAG (D15–28)
-Query rewriting · HyDE · multi-query · contextual retrieval · parent-child chunks · metadata/self-query · conversation memory · prompt caching · GraphRAG cơ bản · eval regression trong CI · **Project: RAG chatbot có UI (Streamlit) + eval dashboard**.
+Cách dùng map (theo video): đừng học hết rồi mới build — học từng nhánh *vừa đủ để build project*, gặp chỗ hổng thì quay lại map.
 
-## Phase 3 — LLM App Engineering (D29–42)
-Prompt engineering có đo · structured output (JSON schema/Pydantic) · tool use · agent loop tự viết · MCP server · Claude Agent SDK · multi-agent · **Project: agent tra cứu + thao tác API thật**.
+Tham khảo: map gốc tại vishwas.dev/notes (link trong video), roadmap.sh/ai-engineer.
 
-## Phase 4 — Production (D43–56)
-FastAPI + streaming · async/batch · caching · observability (traces, Langfuse) · guardrails & prompt injection · cost/latency tối ưu · Docker deploy · **Project: deploy RAG agent lên cloud**.
-
-## Phase 5 — Capstone + mở rộng (D57–68)
-Fine-tune nhỏ (LoRA embedding/reranker) · local LLM (Ollama) · capstone portfolio · README + demo video · buffer cho ngày lễ (24–25/12, 1/1).
-
-Mỗi ngày: `RAG/dayNN/` (Phase 1–2), sau đó `AGENT/`, `PROD/`, `CAPSTONE/`.
+## Quy trình mỗi ngày
+1. Đọc `README.md` của ngày (15')
+2. Làm `lab.py` — chạy `python lab.py` tới khi hết lỗi `assert` (45–60')
+3. Commit: `learn: day NN <chủ đề>`
