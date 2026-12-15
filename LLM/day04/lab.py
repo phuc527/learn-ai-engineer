@@ -1,10 +1,24 @@
 """Day 4 — First LLM calls with Ollama (OpenAI-compatible API). Fix every TODO, then run: python lab.py"""
 
+import os
+
+from dotenv import load_dotenv
 from openai import OpenAI
 
-MODEL = "qwen2.5:3b"
-# Ollama không cần key, nhưng SDK bắt buộc có giá trị -> điền bất kỳ
-client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+load_dotenv()  # đọc .env ở thư mục gốc repo
+
+if os.getenv("GEMINI_API_KEY"):
+    # Gemini cũng có API tương thích OpenAI -> chỉ đổi base_url + key + model
+    MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    client = OpenAI(
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        api_key=os.environ["GEMINI_API_KEY"],
+    )
+else:
+    MODEL = "qwen2.5:3b"
+    # Ollama không cần key, nhưng SDK bắt buộc có giá trị -> điền bất kỳ
+    client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+print(f"Using {MODEL}")
 
 
 # 1. Gọi LLM: gửi system + user message, trả về text
