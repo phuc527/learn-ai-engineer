@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 OUT = Path(__file__).parent / "samples"
 FONT = "C:/Windows/Fonts/arial.ttf"  # Arial có đủ dấu tiếng Việt
@@ -56,4 +56,8 @@ if __name__ == "__main__":
     t2 = receipt(OUT / "receipt_tech.png", "THẾ GIỚI DI ĐỘNG",
                  [("Tai nghe Bluetooth", 1, 890000), ("Cáp sạc USB-C", 2, 150000)])
     shapes(OUT / "shapes.png")
+    # Ảnh mờ dần (giả lập chụp rung tay) để thử độ bền của model
+    src = Image.open(OUT / "receipt_food.png")
+    for radius in (1, 2, 3):
+        src.filter(ImageFilter.GaussianBlur(radius)).save(OUT / f"receipt_food_blur{radius}.png")
     print("Saved to", OUT, "| totals:", t1, t2)
