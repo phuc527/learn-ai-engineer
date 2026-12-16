@@ -9,12 +9,14 @@ load_dotenv()
 
 if os.getenv("GEMINI_API_KEY"):
     MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    VISION_MODEL = MODEL  # Gemini đọc được ảnh sẵn
     client = OpenAI(
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
         api_key=os.environ["GEMINI_API_KEY"],
     )
 else:
     MODEL = "qwen2.5:3b"
+    VISION_MODEL = "qwen2.5vl:3b"  # model local đọc được ảnh (ollama pull qwen2.5vl:3b)
     client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 
 

@@ -5,3 +5,5 @@ httpx
 openai
 fastapi
 uvicorn
+python-multipart
+pillow
