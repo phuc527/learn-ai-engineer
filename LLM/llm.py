@@ -15,7 +15,7 @@ if os.getenv("GEMINI_API_KEY"):
         api_key=os.environ["GEMINI_API_KEY"],
     )
 else:
-    MODEL = "qwen2.5:3b"
+    MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")  # agent nhiều bước nên dùng qwen2.5:7b
     VISION_MODEL = "qwen2.5vl:3b"  # model local đọc được ảnh (ollama pull qwen2.5vl:3b)
     client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 
